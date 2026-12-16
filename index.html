@@ -48,17 +48,12 @@
                     Daftar Akun Baru
                 </button>
             </form>
-            
-            <div id="auth-loader" class="hidden text-center py-8 text-rose-600">
-                <i class="fa-solid fa-circle-notch fa-spin text-4xl mb-2"></i>
-                <p class="font-medium">Memproses data...</p>
-            </div>
         </div>
     </div>
 
     <!-- UTAMA DASHBOARD -->
     <div id="app-screen" class="hidden min-h-screen flex flex-col">
-        <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-rose-100">
+        <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-rose-100">
             <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
                 <div class="flex items-center space-x-3">
                     <i class="fa-solid fa-rings-wedding text-rose-600 text-2xl"></i>
@@ -69,7 +64,7 @@
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                         <span class="font-semibold">Terhubung Real-time</span>
                     </div>
-                    <button onclick="handleLogout()" class="text-xs font-semibold bg-gray-100 hover:bg-rose-100 text-gray-700 hover:text-rose-700 px-3 py-2 rounded-xl transition">
+                    <button type="button" onclick="handleLogout()" class="text-xs font-semibold bg-gray-100 hover:bg-rose-100 text-gray-700 hover:text-rose-700 px-3 py-2 rounded-xl transition">
                         <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Keluar
                     </button>
                 </div>
@@ -90,38 +85,38 @@
                 <!-- HERO CARD BESERTA COUNTDOWN -->
                 <div class="bg-gradient-to-r from-rose-600 to-pink-500 rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden">
                     <div class="relative z-10">
-                        <div class="flex justify-between items-start mb-4">
-                            <h2 class="text-3xl md:text-4xl font-bold font-serif">Bismillah Menikah 2027</h2>
-                            <button onclick="toggleEditInfoModal()" class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-1.5 rounded-xl backdrop-blur-sm transition">
-                                <i class="fa-solid fa-pen mr-1"></i> Ubah Tanggal / Lokasi
+                        <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+                            <h2 id="info-event-title" class="text-3xl md:text-4xl font-bold font-serif">Bismillah Menikah 2027</h2>
+                            <button type="button" onclick="openEditInfoModal()" class="bg-white/20 hover:bg-white/30 active:bg-white/40 text-white text-xs font-semibold px-3.5 py-2 rounded-xl backdrop-blur-sm transition cursor-pointer">
+                                <i class="fa-solid fa-pen mr-1.5"></i> Ubah Tanggal / Lokasi
                             </button>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                             <!-- ACARA LAMARAN -->
-                            <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
+                            <div onclick="openEditInfoModal()" class="bg-white/10 hover:bg-white/15 p-4 rounded-2xl backdrop-blur-sm border border-white/10 cursor-pointer transition">
                                 <span class="text-xs font-semibold text-rose-200 uppercase tracking-wider block mb-1"><i class="fa-solid fa-heart mr-1.5"></i>Acara Lamaran</span>
                                 <p class="text-sm font-semibold mb-1"><i class="fa-solid fa-location-dot mr-1"></i> <span id="info-lamaran-lokasi">Rumah Sindi</span></p>
-                                <p class="text-xs text-rose-100 mb-3"><i class="fa-solid fa-calendar-days mr-1"></i> <span id="info-lamaran-tanggal">Belum diatur</span></p>
+                                <p class="text-xs text-rose-100 mb-3"><i class="fa-solid fa-calendar-days mr-1"></i> <span id="info-lamaran-tanggal">Kapan yaw lamarannya?</span></p>
                                 <div class="bg-white/20 px-3 py-2 rounded-xl text-center">
                                     <span class="text-[10px] text-rose-100 block">COUNTDOWN LAMARAN</span>
-                                    <span id="countdown-lamaran" class="text-lg font-bold">0 Hari Lagi</span>
+                                    <span id="countdown-lamaran" class="text-lg font-bold">Kapan yaw?</span>
                                 </div>
                             </div>
 
                             <!-- ACARA PERNIKAHAN -->
-                            <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
+                            <div onclick="openEditInfoModal()" class="bg-white/10 hover:bg-white/15 p-4 rounded-2xl backdrop-blur-sm border border-white/10 cursor-pointer transition">
                                 <span class="text-xs font-semibold text-rose-200 uppercase tracking-wider block mb-1"><i class="fa-solid fa-gem mr-1.5"></i>Acara Pernikahan</span>
                                 <p class="text-sm font-semibold mb-1"><i class="fa-solid fa-location-dot mr-1"></i> <span id="info-nikahan-lokasi">Gedung / KUA</span></p>
                                 <p class="text-xs text-rose-100 mb-3"><i class="fa-solid fa-calendar-days mr-1"></i> <span id="info-nikahan-tanggal">Belum diatur</span></p>
                                 <div class="bg-white/20 px-3 py-2 rounded-xl text-center">
                                     <span class="text-[10px] text-rose-100 block">COUNTDOWN MENIKAH</span>
-                                    <span id="countdown-nikahan" class="text-lg font-bold">0 Hari Lagi</span>
+                                    <span id="countdown-nikahan" class="text-lg font-bold">Belum diatur</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <i class="fa-solid fa-hand-holding-heart absolute -right-6 -bottom-6 text-9xl text-white/10"></i>
+                    <i class="fa-solid fa-hand-holding-heart absolute -right-6 -bottom-6 text-9xl text-white/10 pointer-events-none"></i>
                 </div>
 
                 <!-- CARDS RINGKASAN CHECKLIST -->
@@ -146,19 +141,19 @@
 
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100">
                         <div class="flex justify-between items-center mb-2">
-                            <h3 class="font-bold text-xs text-gray-800 flex items-center"><i class="fa-solid fa-gift text-purple-500 mr-1.5"></i> Seserahan</h3>
-                            <span id="dash-seserahan-percent" class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">0%</span>
+                            <h3 class="font-bold text-xs text-gray-800 flex items-center"><i class="fa-solid fa-gift text-rose-500 mr-1.5"></i> Seserahan</h3>
+                            <span id="dash-seserahan-percent" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">0%</span>
                         </div>
-                        <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden"><div id="dash-seserahan-bar" class="bg-purple-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+                        <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden"><div id="dash-seserahan-bar" class="bg-rose-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
                         <p id="dash-seserahan-count" class="text-[10px] text-gray-500">0/0 siap</p>
                     </div>
 
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100">
                         <div class="flex justify-between items-center mb-2">
-                            <h3 class="font-bold text-xs text-gray-800 flex items-center"><i class="fa-solid fa-file-signature text-blue-500 mr-1.5"></i> Administrasi</h3>
-                            <span id="dash-admin-percent" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">0%</span>
+                            <h3 class="font-bold text-xs text-gray-800 flex items-center"><i class="fa-solid fa-file-signature text-rose-500 mr-1.5"></i> Administrasi</h3>
+                            <span id="dash-admin-percent" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">0%</span>
                         </div>
-                        <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden"><div id="dash-admin-bar" class="bg-blue-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+                        <div class="w-full bg-gray-100 rounded-full h-2 mb-1.5 overflow-hidden"><div id="dash-admin-bar" class="bg-rose-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div></div>
                         <p id="dash-admin-count" class="text-[10px] text-gray-500">0/0 berkas</p>
                     </div>
 
@@ -184,10 +179,10 @@
                         <h4 id="dash-total-aktual" class="text-2xl font-bold text-emerald-900">Rp 0</h4>
                         <span class="text-xs text-gray-400 mt-2 block">Total pengeluaran ter-checklist lunas</span>
                     </div>
-                    <div class="bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100 shadow-sm">
-                        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Total Tamu (Pax)</p>
-                        <h4 id="dash-total-pax" class="text-2xl font-bold text-indigo-900">0 Orang</h4>
-                        <span id="dash-total-kk" class="text-xs text-gray-400 mt-2 block">0 Kelompok / Kepala Keluarga</span>
+                    <div class="bg-gradient-to-br from-pink-50 to-white p-6 rounded-2xl border border-pink-100 shadow-sm">
+                        <p class="text-xs font-bold uppercase tracking-wider text-pink-600 mb-1">Total Tamu (Pax)</p>
+                        <h4 id="dash-total-pax" class="text-2xl font-bold text-rose-900">0 Orang</h4>
+                        <span id="dash-total-kk" class="text-xs text-gray-400 mt-2 block">0 Kepala Keluarga / Undangan</span>
                     </div>
                 </div>
             </section>
@@ -195,39 +190,49 @@
     </div>
 
     <!-- MODAL EDIT TANGGAL & LOKASI -->
-    <div id="modal-edit-info" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl p-6 w-full max-w-lg shadow-2xl border border-rose-100">
-            <h3 class="text-lg font-bold text-rose-900 mb-4 border-b pb-2">Ubah Lokasi & Tanggal Acara</h3>
+    <div id="modal-edit-info" onclick="if(event.target === this) closeEditInfoModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-lg shadow-2xl border border-rose-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-2">
+                <h3 class="text-lg font-bold text-rose-900">Ubah Lokasi & Tanggal Acara</h3>
+                <button type="button" onclick="closeEditInfoModal()" class="text-gray-400 hover:text-rose-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
             <form onsubmit="saveEventInfo(event)">
                 <div class="space-y-4">
-                    <div class="bg-rose-50/50 p-3 rounded-2xl border border-rose-100">
-                        <h4 class="font-bold text-xs text-rose-800 mb-2">Acara Lamaran</h4>
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Judul Banner</label>
+                        <input type="text" id="input-event-title" required placeholder="Misal: Bismillah Menikah 2027" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+
+                    <div class="bg-rose-50/50 p-3.5 rounded-2xl border border-rose-100">
+                        <h4 class="font-bold text-xs text-rose-800 mb-2"><i class="fa-solid fa-heart mr-1"></i> Acara Lamaran</h4>
                         <div class="mb-2">
                             <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Lokasi Lamaran</label>
-                            <input type="text" id="input-lamaran-lokasi" required placeholder="Misal: Rumah Sindi" class="w-full p-2 bg-white border rounded-xl text-xs">
+                            <input type="text" id="input-lamaran-lokasi" placeholder="Misal: Rumah Sindi" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Tanggal Lamaran</label>
-                            <input type="date" id="input-lamaran-tanggal" required class="w-full p-2 bg-white border rounded-xl text-xs">
+                            <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Tanggal Lamaran (Opsional)</label>
+                            <input type="date" id="input-lamaran-tanggal" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
                         </div>
                     </div>
 
-                    <div class="bg-rose-50/50 p-3 rounded-2xl border border-rose-100">
-                        <h4 class="font-bold text-xs text-rose-800 mb-2">Acara Pernikahan</h4>
+                    <div class="bg-rose-50/50 p-3.5 rounded-2xl border border-rose-100">
+                        <h4 class="font-bold text-xs text-rose-800 mb-2"><i class="fa-solid fa-gem mr-1"></i> Acara Pernikahan</h4>
                         <div class="mb-2">
                             <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Lokasi Menikah</label>
-                            <input type="text" id="input-nikahan-lokasi" required placeholder="Misal: Gedung / KUA" class="w-full p-2 bg-white border rounded-xl text-xs">
+                            <input type="text" id="input-nikahan-lokasi" placeholder="Misal: Gedung / KUA" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Tanggal Menikah</label>
-                            <input type="date" id="input-nikahan-tanggal" required class="w-full p-2 bg-white border rounded-xl text-xs">
+                            <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Tanggal Menikah (Opsional)</label>
+                            <input type="date" id="input-nikahan-tanggal" class="w-full p-2 bg-white border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-rose-500">
                         </div>
                     </div>
                 </div>
 
                 <div class="flex space-x-2 mt-6">
-                    <button type="submit" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-xs transition">Simpan Perubahan</button>
-                    <button type="button" onclick="toggleEditInfoModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-4 rounded-xl text-xs transition">Batal</button>
+                    <button type="submit" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl text-xs transition cursor-pointer">Simpan Perubahan</button>
+                    <button type="button" onclick="closeEditInfoModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer">Batal</button>
                 </div>
             </form>
         </div>
@@ -236,15 +241,16 @@
     <script src="firebase-config.js"></script>
     <script>
         function renderPage() {
-            // Render Info Event & Countdown
             const info = globalData.info || {};
-            document.getElementById('info-lamaran-lokasi').innerText = info.lamaranLocation || 'Belum diatur';
-            document.getElementById('info-lamaran-tanggal').innerText = formatDateIndo(info.lamaranDate);
-            document.getElementById('countdown-lamaran').innerText = calculateCountdown(info.lamaranDate);
+            document.getElementById('info-event-title').innerText = info.eventTitle || 'Bismillah Menikah 2027';
+            
+            document.getElementById('info-lamaran-lokasi').innerText = info.lamaranLocation || 'Rumah Sindi';
+            document.getElementById('info-lamaran-tanggal').innerText = formatDateIndo(info.lamaranDate, 'Kapan yaw lamarannya?');
+            document.getElementById('countdown-lamaran').innerText = calculateCountdown(info.lamaranDate, 'Kapan yaw?');
 
-            document.getElementById('info-nikahan-lokasi').innerText = info.nikahanLocation || 'Belum diatur';
-            document.getElementById('info-nikahan-tanggal').innerText = formatDateIndo(info.nikahanDate);
-            document.getElementById('countdown-nikahan').innerText = calculateCountdown(info.nikahanDate);
+            document.getElementById('info-nikahan-lokasi').innerText = info.nikahanLocation || 'Gedung / KUA';
+            document.getElementById('info-nikahan-tanggal').innerText = formatDateIndo(info.nikahanDate, 'Belum diatur');
+            document.getElementById('countdown-nikahan').innerText = calculateCountdown(info.nikahanDate, 'Belum diatur');
 
             // Progress Checklist Dashboard
             const lamaranItems = Object.values(globalData.lamaran || {});
@@ -292,18 +298,15 @@
             document.getElementById('dash-total-kk').innerText = `${tamuItems.length} Kepala Keluarga / Undangan`;
         }
 
-        // FUNGSI HITUNG COUNTDOWN
-        function calculateCountdown(dateString) {
-            if (!dateString) return "Kapan yaw?";
-            const eventDate = new Date(dateString);
+        function calculateCountdown(dateString, fallbackText) {
+            if (!dateString) return fallbackText || "Belum diatur";
+            const [year, month, day] = dateString.split('-').map(Number);
+            const eventDate = new Date(year, month - 1, day);
             const today = new Date();
-            
-            // Set ke jam 00:00:00 untuk pembanding hari murni
-            eventDate.setHours(0,0,0,0);
-            today.setHours(0,0,0,0);
+            today.setHours(0, 0, 0, 0);
 
             const diffTime = eventDate - today;
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
             if (diffDays > 0) {
                 return `${diffDays} Hari Lagi`;
@@ -314,35 +317,44 @@
             }
         }
 
-        function formatDateIndo(dateString) {
-            if (!dateString) return "Kapan yaw lamarannya?";
+        function formatDateIndo(dateString, fallbackText) {
+            if (!dateString) return fallbackText || "Belum diatur";
+            const [year, month, day] = dateString.split('-').map(Number);
+            const dateObj = new Date(year, month - 1, day);
             const options = { day: 'numeric', month: 'long', year: 'numeric' };
-            return new Date(dateString).toLocaleDateString('id-ID', options);
+            return dateObj.toLocaleDateString('id-ID', options);
         }
 
-        function toggleEditInfoModal() {
+        function openEditInfoModal() {
             const modal = document.getElementById('modal-edit-info');
             const info = globalData.info || {};
             
-            document.getElementById('input-lamaran-lokasi').value = info.lamaranLocation || '';
+            document.getElementById('input-event-title').value = info.eventTitle || 'Bismillah Menikah 2027';
+            document.getElementById('input-lamaran-lokasi').value = info.lamaranLocation || 'Rumah Sindi';
             document.getElementById('input-lamaran-tanggal').value = info.lamaranDate || '';
-            document.getElementById('input-nikahan-lokasi').value = info.nikahanLocation || '';
+            document.getElementById('input-nikahan-lokasi').value = info.nikahanLocation || 'Gedung / KUA';
             document.getElementById('input-nikahan-tanggal').value = info.nikahanDate || '';
 
-            modal.classList.toggle('hidden');
+            modal.classList.remove('hidden');
+        }
+
+        function closeEditInfoModal() {
+            document.getElementById('modal-edit-info').classList.add('hidden');
         }
 
         function saveEventInfo(e) {
             e.preventDefault();
             globalData.info = {
-                lamaranLocation: document.getElementById('input-lamaran-lokasi').value,
+                eventTitle: document.getElementById('input-event-title').value.trim() || 'Bismillah Menikah 2027',
+                lamaranLocation: document.getElementById('input-lamaran-lokasi').value.trim() || 'Rumah Sindi',
                 lamaranDate: document.getElementById('input-lamaran-tanggal').value,
-                nikahanLocation: document.getElementById('input-nikahan-lokasi').value,
+                nikahanLocation: document.getElementById('input-nikahan-lokasi').value.trim() || 'Gedung / KUA',
                 nikahanDate: document.getElementById('input-nikahan-tanggal').value
             };
 
+            renderPage();
             syncData();
-            toggleEditInfoModal();
+            closeEditInfoModal();
         }
     </script>
 </body>
