@@ -1,13 +1,13 @@
 // Konfigurasi Firebase
 const firebaseConfig = {
-    apiKey: "AIzaSyDJLcsdfehGYG_IA_k6cIlBX2XqbbxO9BY",
-    authDomain: "wedding-planner-c23c1.firebaseapp.com",
-    databaseURL: "https://wedding-planner-c23c1-default-rtdb.firebaseio.com",
-    projectId: "wedding-planner-c23c1",
-    storageBucket: "wedding-planner-c23c1.firebasestorage.app",
-    messagingSenderId: "848634853179",
-    appId: "1:848634853179:web:f53582b92e6b83c200a91e",
-    measurementId: "G-763K2JP176"
+	apiKey: "AIzaSyDJLcsdfehGYG_IA_k6cIlBX2XqbbxO9BY",
+	authDomain: "wedding-planner-c23c1.firebaseapp.com",
+	databaseURL: "https://wedding-planner-c23c1-default-rtdb.firebaseio.com",
+	projectId: "wedding-planner-c23c1",
+	storageBucket: "wedding-planner-c23c1.firebasestorage.app",
+	messagingSenderId: "848634853179",
+	appId: "1:848634853179:web:f53582b92e6b83c200a91e",
+	measurementId: "G-763K2JP176"
 };
 
 if (!firebase.apps.length) {
@@ -18,8 +18,9 @@ const auth = firebase.auth();
 const db = firebase.database();
 
 let currentUser = null;
-let globalData = {
+const defaultInitialData = {
     info: {
+        eventTitle: "Bismillah Menikah 2027",
         lamaranLocation: "Rumah Sindi",
         lamaranDate: "",
         nikahanLocation: "Gedung / KUA",
@@ -32,19 +33,7 @@ let globalData = {
     tamu: {}
 };
 
-const defaultInitialData = {
-    info: {
-        lamaranLocation: "Rumah Sindi",
-        lamaranDate: "2027-06-15",
-        nikahanLocation: "Gedung Utama",
-        nikahanDate: "2027-12-20"
-    },
-    lamaran: {},
-    nikahan: {},
-    seserahan: {},
-    administrasi: {},
-    tamu: {}
-};
+let globalData = JSON.parse(JSON.stringify(defaultInitialData));
 
 // Listener Real-time Autentikasi dan Sinkronisasi Database
 auth.onAuthStateChanged((user) => {
@@ -57,24 +46,30 @@ auth.onAuthStateChanged((user) => {
         if (authScreen) authScreen.classList.add('hidden');
         if (appScreen) appScreen.classList.remove('hidden');
 
-        // Mendengarkan perubahan data Firebase secara Real-time (.on)
+        // Mendengarkan perubahan data Firebase secara Real-time
         db.ref('weddings/' + user.uid).on('value', (snapshot) => {
             const data = snapshot.val();
             if (data) {
-                globalData = data;
+                // Pastikan setiap node tetap berbentuk objek walau kosong di Firebase
+                globalData = {
+                    info: Object.assign({}, defaultInitialData.info, data.info || {}),
+                    lamaran: data.lamaran || {},
+                    nikahan: data.nikahan || {},
+                    seserahan: data.seserahan || {},
+                    administrasi: data.administrasi || {},
+                    tamu: data.tamu || {}
+                };
             } else {
-                globalData = defaultInitialData;
+                globalData = JSON.parse(JSON.stringify(defaultInitialData));
                 syncData();
             }
 
-            // Memperbarui tampilan secara otomatis pada tab/halaman yang aktif
             if (typeof renderPage === 'function') {
                 renderPage();
             }
         });
     } else {
         currentUser = null;
-        // Memastikan sesi halaman terlindungi jika pengguna belum login
         if (currentPage && currentPage !== 'index.html' && currentPage !== '') {
             window.location.href = 'index.html';
         } else {
@@ -84,10 +79,14 @@ auth.onAuthStateChanged((user) => {
     }
 });
 
-// Fungsi Mengirim Data Baru ke Firebase
+// Fungsi Mengirim Data Baru ke Firebase (bersih dari nilai undefined)
 function syncData() {
     if (currentUser) {
-        db.ref('weddings/' + currentUser.uid).set(globalData);
+        const cleanData = JSON.parse(JSON.stringify(globalData));
+        db.ref('weddings/' + currentUser.uid).set(cleanData).catch((error) => {
+            console.error("Gagal menyimpan ke Firebase:", error);
+            alert("Gagal menyimpan perubahan: " + error.message);
+        });
     }
 }
 
